@@ -7,7 +7,8 @@ It runs on your own machine over stdio. It is not a hosted service.
 ## Status (2026-12-08)
 
 - **Built:** 55 tools, with OAuth sign-in. 25 only read data, 30 change the account (full list below).
-- **Checked for this public copy:** every file compiles and the server lists all 55 tools when started offline. No tool was called against an account for this copy.
+- **Checked for this public copy:** every file compiles and the server lists all 55 tools when started offline.
+- **Read-only check on 2026-12-08:** sign-in worked and 11 read-only tools ran without errors on two of my own accounts (one a demo account), on Google Ads API v23. Tools that change an account were not run. That check found device and demographic bid adjustments showing 0.0 when none was set (0.0 means "opted out" to Google); fixed the same day.
 - **No automated tests.** There is no test suite and no CI.
 - **Does not upload offline conversions.** It can list conversion actions and report on conversions, but it can't send conversions to Google.
 - The working copy I use lives elsewhere. This is a cleaned, single-commit copy with credentials and account IDs removed.
@@ -156,8 +157,8 @@ You need your own Google Ads API access. Nothing here works without it.
 ## Known limits
 
 - **No tests and no dry-run.** Every write goes to the live account. Try new flows on a test account first.
-- **Built against Google Ads API v20 with the `google-ads` Python library 29.2.** Google retires API versions on a schedule, so this will need updates over time.
+- **Runs on Google Ads API v23** through the `google-ads` Python library 29.2 (checked 2026-12-08). Google retires API versions on a schedule, so this will need updates over time.
 - **Some reports cap their rows** (for example, change history returns at most 200 entries). Date ranges are Google's presets (such as LAST_30_DAYS) or a start and end date.
 - **Image upload fetches any public URL** you give it, with a 15-second timeout and no check of the file before upload.
-- **Errors are passed back as text** from the Google Ads API; there is no retry logic.
+- **Errors are passed back as text** from the Google Ads API; there is no retry logic. Keyword Planner often answers "too many requests" when called several times in a row; waiting about 30 seconds and asking again works.
 - **No "How I use it" walk-through yet.** I'll add a dated example (audit, plan, change made) once I've written one up from my own account.

@@ -193,7 +193,7 @@ def get_device_bids(
             cc = row.campaign_criterion
             adjustments.append({
                 "device": cc.device.type_.name,
-                "bid_modifier": cc.bid_modifier,
+                "bid_modifier": round(cc.bid_modifier, 4) if "bid_modifier" in cc else 1.0,
                 "criterion_id": str(cc.criterion_id),
             })
         return {
@@ -472,7 +472,7 @@ def get_demographic_bids(
             cc = row.ad_group_criterion
             entry = {
                 "criterion_id": str(cc.criterion_id),
-                "bid_modifier": cc.bid_modifier,
+                "bid_modifier": round(cc.bid_modifier, 4) if "bid_modifier" in cc else 1.0,
                 "status": cc.status.name,
                 "negative": cc.negative,
             }
@@ -492,7 +492,7 @@ def get_demographic_bids(
             "age_ranges": age_ranges,
             "genders": genders,
             "parental_statuses": parental_statuses,
-            "note": "Entries not listed have no explicit adjustment (effective modifier: 1.0).",
+            "note": "bid_modifier 1.0 means no adjustment. Entries not listed have no adjustment either.",
         }
     except GoogleAdsException as ex:
         raise RuntimeError(format_google_ads_error(ex)) from ex
