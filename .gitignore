@@ -1,0 +1,9 @@
+google-ads.yaml
+google-ads.yaml.bak-*
+*.bak*
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
