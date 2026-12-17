@@ -4,6 +4,12 @@
 
 It runs on your own machine over stdio. It is not a hosted service.
 
+```mermaid
+flowchart LR
+    U["You ask in<br/>plain language"] --> C["Claude picks<br/>a tool"] --> M["This server<br/>55 tools, input checks"] -- OAuth --> G["Google Ads API"]
+    G --> M --> C
+```
+
 ## Status (2026-12-08)
 
 - **Built:** 55 tools, with OAuth sign-in. 25 only read data, 30 change the account (full list below).
